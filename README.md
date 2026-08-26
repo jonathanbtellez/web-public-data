@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Datos Abiertos Colombia
 
-## Getting Started
+Plataforma web interactiva para visualizar indicadores económicos de datos abiertos gubernamentales de Colombia ([datos.gov.co](https://www.datos.gov.co)).
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 16** (App Router) + **TypeScript**
+- **Tailwind CSS** + **shadcn/ui**
+- **Recharts** para visualizaciones
+- API **SODA** (Socrata) de datos.gov.co
+
+## Inicio rápido
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) en su navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Arquitectura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                    # Rutas (App Router)
+├── components/
+│   ├── dashboard/          # Tablero, KPIs, gráficos, filtros
+│   ├── layout/             # Header y estructura
+│   └── ui/                 # Componentes shadcn/ui
+├── lib/
+│   ├── api/                # Cliente SODA, normalizadores, queries
+│   ├── constants.ts        # IDs de datasets y configuración
+│   ├── dashboard-utils.ts  # Filtrado y agregación de datos
+│   └── formatters.ts       # Formateo para visualización
+└── types/
+    └── soda.ts             # Tipos de la API y datos normalizados
+```
 
-## Learn More
+## Datasets consumidos
 
-To learn more about Next.js, take a look at the following resources:
+| Dataset | ID | Descripción |
+|---------|-----|-------------|
+| PIB Departamental | `kgyi-qc7j` | PIB por departamento, sector y actividad |
+| Exportaciones NME | `vwqt-xc3z` | Exportaciones no minero-energéticas |
+| Indicadores económicos | `m5ti-ecrw` | Desempleo, inflación, crecimiento PIB |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Despliegue
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Desplegable en [Vercel](https://vercel.com) sin configuración adicional.
 
-## Deploy on Vercel
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Licencia
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los datos provienen de datos.gov.co bajo licencia Creative Commons. El código de esta plataforma es de uso libre.
